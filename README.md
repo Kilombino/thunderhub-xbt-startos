@@ -14,7 +14,7 @@ It is a fork of the official [ThunderHub package](https://github.com/Start9Labs/
 
 ## What changes from ThunderHub
 
-- **Prices:** fiat prices of BTCB2 (bitcoin on the BLAKE2b chain) from Neoxa, where it trades, not the SHA-256 chain's price.
+- **Prices:** fiat prices of BTCB2 (bitcoin on the BLAKE2b chain) from NonKYC (BTCB2/USDT; Neoxa, which is shutting down, only as a fallback), not the SHA-256 chain's price.
 - **Explorer:** transactions, addresses, fee rates and block height come from <https://mempool.kilombino.com>, which follows the BLAKE2b chain.
 - **Lightning explorer:** node and channel links open <https://lightning.paperclippool.xyz>.
 - **Removed:** Amboss and Magma, which belong to the SHA-256 chain's Lightning network.
