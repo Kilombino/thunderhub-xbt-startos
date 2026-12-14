@@ -1,26 +1,26 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.19.1-xbt.2:0',
+  version: '0.19.1-xbt.3:0',
   releaseNotes: {
-    en_US: `On-chain, splices, BOLT 12 offers and alerts.
-- Chain → "Pending transactions": every unconfirmed wallet transaction with its fee and sat/vB, and "Speed up" at any rate with decimals: replace it (RBF) when it is a plain send, or child pays for parent (CPFP) otherwise. Channel opens, closes and splices are never replaced. Pending transactions and the coins they create share a number.
-- Splice transactions show their real confirmations (LND leaves them at 0 when the wallet has no output in them), the peer, who started them and what each side added or took out.
-- New "Splicings" page: every splice of every channel, with capacity before and after, fee and transaction.
-- New "BOLT12 offers" page: create offers with or without an amount, with an expiry or none, optionally hiding your node behind blinded paths; QR, copy, enable and disable.
-- Settings → Telegram alerts with your own bot: payments, on-chain, channel opens and closes, splices.
-- Live updates no longer stop after LND restarts; balances refresh by themselves.
-- Closed channels: put what came back into another channel (splice-in). Closing a channel is cooperative by default, force close is the second choice.
-- The resize icon is crossed out when the peer does not support splicing.`,
-    es_ES: `On-chain, splices, ofertas BOLT 12 y avisos.
-- Cadena → "Transacciones pendientes": cada transacción sin confirmar de la cartera con su comisión y sat/vB, y "Acelerar" a cualquier tasa con decimales: reemplazarla (RBF) si es un envío normal, o que el hijo pague por el padre (CPFP) si no. Las aperturas, cierres y splices de canal nunca se reemplazan. Las pendientes y las monedas que crean comparten número.
-- Las transacciones de splice muestran sus confirmaciones reales (LND las deja en 0 si la cartera no tiene salida en ellas), el otro nodo, quién lo inició y lo que puso o sacó cada lado.
-- Página nueva "Splicings": todos los splices de cada canal, con capacidad antes y después, comisión y transacción.
-- Página nueva "Ofertas BOLT12": crea ofertas con o sin importe, con caducidad o sin ella, ocultando si quieres tu nodo tras rutas ciegas; QR, copiar, activar y desactivar.
-- Ajustes → avisos por Telegram con tu propio bot: pagos, on-chain, aperturas y cierres de canal, splices.
-- Las actualizaciones en directo ya no se paran tras reiniciar LND; los saldos se refrescan solos.
-- Canales cerrados: mete lo que volvió en otro canal (splice-in). Cerrar un canal es cooperativo por defecto; el forzado es la segunda opción.
-- El icono de cambiar tamaño sale tachado si el otro nodo no admite splicing.`,
+    en_US: `Automation, splice coin control.
+- New "Automation" page, in the spirit of CLBOSS, charge-lnd and LNDg. Everything is off by default and starts in simulation mode, which only logs what it would do.
+- Automatic fees: proportional to the local balance (charge-lnd's formula, 1-500 ppm by default, only when it moved at least 50 ppm) or by bands, with per-channel exclusions and fixed values.
+- Automatic rebalancing: chosen target channels with their own inbound target and max cost, as LNDg's auto-rebalancer (sources above 75 % outbound, 3 % of capacity per attempt, at most 200 ppm, wait after a failure), or any channel outside a band; within a daily budget.
+- Channel suggestions from your graph (automatic openings only with an extra confirmation and limits), idle channels, on-chain reserve, income vs rebalancing spend, and a log of every action.
+- Import from charge-lnd and LNDg.
+- Telegram alerts gain an "Automation" event.
+- Splice-in: choose exactly which coins to spend ("All marked").
+- A channel with a splice in progress can't start another one: the dialog says who started it, what it moves and how many confirmations it has left.`,
+    es_ES: `Automatización y control de monedas en splices.
+- Página nueva "Automatización", al estilo de CLBOSS, charge-lnd y LNDg. Todo viene apagado y en modo simulación, que solo anota lo que haría.
+- Comisiones automáticas: proporcionales al saldo local (la fórmula de charge-lnd, 1-500 ppm por defecto, solo si cambia al menos 50 ppm) o por tramos, con exclusiones y valores fijos por canal.
+- Rebalanceo automático: canales destino elegidos con su objetivo de entrada y coste máximo, como el auto-rebalancer de LNDg (orígenes con más del 75 % de salida, 3 % de la capacidad por intento, como mucho 200 ppm, espera tras un fallo), o cualquier canal fuera de una banda; con presupuesto diario.
+- Sugerencias de canales de tu grafo (aperturas automáticas solo con una confirmación aparte y límites), canales flojos, reserva on-chain, ingresos frente a gasto en rebalanceos y un registro de cada acción.
+- Importar de charge-lnd y LNDg.
+- Los avisos por Telegram ganan el evento "Automatización".
+- Splice-in: elige exactamente qué monedas gastar ("Todo lo marcado").
+- Un canal con un splice en curso no puede empezar otro: el diálogo dice quién lo inició, qué mueve y cuántas confirmaciones le faltan.`,
   },
   migrations: {
     up: async ({ effects }) => {},

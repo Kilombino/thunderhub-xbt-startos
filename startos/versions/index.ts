@@ -3,8 +3,9 @@ import { current } from './current'
 import { v0_19_0_xbt_1 } from './v0_19_0_xbt_1'
 import { v0_19_0_xbt_2 } from './v0_19_0_xbt_2'
 import { v0_19_1_xbt_1 } from './v0_19_1_xbt_1'
+import { v0_19_1_xbt_2 } from './v0_19_1_xbt_2'
 
 export const versionGraph = VersionGraph.of({
   current,
-  other: [v0_19_1_xbt_1, v0_19_0_xbt_2, v0_19_0_xbt_1],
+  other: [v0_19_1_xbt_2, v0_19_1_xbt_1, v0_19_0_xbt_2, v0_19_0_xbt_1],
 })
