@@ -1,20 +1,14 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.19.1-xbt.4:0',
+  version: '0.19.1-xbt.5:0',
   releaseNotes: {
-    en_US: `Automatic closes.
-- Automation gains "Automatic closes", opt-in per channel: only the channels you tick ("Allow automatic close" in the idle channels list) can ever be closed, and none is ticked by default.
-- Criteria, each optional and combinable: no forwards in N days, local balance one-sided for N days, peer offline for N days, low earnings over N days.
-- Cooperative closes only, at a maximum fee. An offline peer is never force-closed, and the last channel to a rebalance target is never closed: both only get an alert.
-- Never closes channels that are too new, have payments in flight or a splice in progress, nor beyond a weekly limit.
-- Off by default, follows simulation mode, and real closes need their own confirmation switch; Telegram alerts before and after, and the log keeps the reason and the fee.`,
-    es_ES: `Cierres automáticos.
-- Automatización gana "Cierres automáticos", canal a canal: solo se pueden cerrar los canales que marques ("Permitir cierre automático" en la lista de canales flojos), y ninguno viene marcado.
-- Criterios, opcionales y combinables: sin reenvíos en N días, saldo de un solo lado durante N días, otro nodo desconectado durante N días, ganancias bajas en N días.
-- Solo cierres cooperativos, con comisión máxima. Nunca se fuerza el cierre de un nodo desconectado, ni se cierra el último canal con un destino de rebalanceo: solo se avisa.
-- Nunca cierra canales demasiado nuevos, con pagos en vuelo o un splice en curso, ni pasa del límite semanal.
-- Apagado por defecto, respeta el modo simulación y los cierres reales necesitan su propio interruptor de confirmación; avisos por Telegram antes y después, y el registro guarda el motivo y la comisión.`,
+    en_US: `Rebalancing backoff, exact taproot sizes.
+- Automatic rebalancing: a target whose attempts keep failing now waits longer after each failed round in a row (the usual wait, then 1 h, 2, 4, 8, up to 12 h); one success resets it. Before, a target with no route was retried every few minutes all day.
+- Coin control channel opens and CPFP now count the sighash byte of taproot signatures (65 bytes on BLAKE2b Bitcoin). A 1 sat/vB open funded by many taproot coins could end just below 1 sat/vB, and nodes relaying from 1 sat/vB dropped it.`,
+    es_ES: `Espera progresiva en el rebalanceo y tamaño taproot exacto.
+- Rebalanceo automático: un destino que sigue fallando espera más tras cada ronda fallida seguida (la espera normal, luego 1 h, 2, 4, 8, hasta 12 h); un éxito lo reinicia. Antes, un destino sin ruta se reintentaba cada pocos minutos todo el día.
+- Las aperturas de canal con control de monedas y el CPFP cuentan ahora el byte de sighash de las firmas taproot (65 bytes en Bitcoin BLAKE2b). Una apertura a 1 sat/vB con muchas monedas taproot podía quedar justo por debajo de 1 sat/vB y los nodos que retransmiten desde 1 sat/vB la descartaban.`,
   },
   migrations: {
     up: async ({ effects }) => {},
