@@ -1,14 +1,16 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.19.1-xbt.5:0',
+  version: '0.19.1-xbt.6:0',
   releaseNotes: {
-    en_US: `Rebalancing backoff, exact taproot sizes.
-- Automatic rebalancing: a target whose attempts keep failing now waits longer after each failed round in a row (the usual wait, then 1 h, 2, 4, 8, up to 12 h); one success resets it. Before, a target with no route was retried every few minutes all day.
-- Coin control channel opens and CPFP now count the sighash byte of taproot signatures (65 bytes on BLAKE2b Bitcoin). A 1 sat/vB open funded by many taproot coins could end just below 1 sat/vB, and nodes relaying from 1 sat/vB dropped it.`,
-    es_ES: `Espera progresiva en el rebalanceo y tamaño taproot exacto.
-- Rebalanceo automático: un destino que sigue fallando espera más tras cada ronda fallida seguida (la espera normal, luego 1 h, 2, 4, 8, hasta 12 h); un éxito lo reinicia. Antes, un destino sin ruta se reintentaba cada pocos minutos todo el día.
-- Las aperturas de canal con control de monedas y el CPFP cuentan ahora el byte de sighash de las firmas taproot (65 bytes en Bitcoin BLAKE2b). Una apertura a 1 sat/vB con muchas monedas taproot podía quedar justo por debajo de 1 sat/vB y los nodos que retransmiten desde 1 sat/vB la descartaban.`,
+    en_US: `In-flight cap in the channel list.
+- New column group "In-flight cap" in Channels, hidden by default (turn it on in Columns): "Ours" is the most we can have in payments in flight on the channel at once (the peer's limit on us), "Peer's" the most the peer can send to us.
+- After a splice the cap can stay at the old opening value until a reconnection raises it, and a payment over it finds no route. A cap below the channel size is marked with a warning and a tooltip; the normal 99 % cap and caps above the channel size (after a splice-out) are not marked. Peers that set no cap show "No limit".
+- Sortable like the other columns. Saved column choices are kept: the new columns start hidden for everyone.`,
+    es_ES: `Límite en vuelo en la lista de canales.
+- Nuevo grupo de columnas "Límite en vuelo" en Canales, oculto por defecto (se activa en Columns): "Nuestro" es lo máximo que podemos tener en pagos en vuelo por el canal a la vez (el límite que nos pone el par), "Del par" lo máximo que el par puede enviarnos.
+- Tras un splice el límite puede quedarse en el valor de la apertura hasta que una reconexión lo sube, y un pago que lo supere no encuentra ruta. Un límite menor que el tamaño del canal se marca con un aviso y una explicación; el límite normal del 99 % y los mayores que el canal (tras un splice-out) no se marcan. Los pares que no ponen límite muestran "Sin límite".
+- Se puede ordenar como las demás columnas. Se respeta la elección de columnas guardada: las nuevas empiezan ocultas para todos.`,
   },
   migrations: {
     up: async ({ effects }) => {},
