@@ -9,10 +9,12 @@ import { v0_19_1_xbt_4 } from './v0_19_1_xbt_4'
 import { v0_19_1_xbt_5 } from './v0_19_1_xbt_5'
 import { v0_19_1_xbt_6 } from './v0_19_1_xbt_6'
 import { v0_19_1_xbt_7 } from './v0_19_1_xbt_7'
+import { v0_19_1_xbt_8 } from './v0_19_1_xbt_8'
 
 export const versionGraph = VersionGraph.of({
   current,
   other: [
+    v0_19_1_xbt_8,
     v0_19_1_xbt_7,
     v0_19_1_xbt_6,
     v0_19_1_xbt_5,
